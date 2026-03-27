@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-main: #f7f4ec;
+  --text-main: #0f172a;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-main: #071425;
+  --text-main: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-body), sans-serif;
+  transition: background-color 400ms ease, color 300ms ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-18px) translateX(8px);
+  }
+}
+
+@keyframes floatMid {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(12px) translateX(-10px);
+  }
+}
+
+.animate-gradient-drift {
+  background-size: 180% 180%;
+  animation: gradientDrift 18s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 8.5s ease-in-out infinite;
+}
+
+.animate-float-mid {
+  animation: floatMid 7.2s ease-in-out infinite;
+}
+
+@keyframes gradientDrift {
+  0% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+  100% {
+    background-position: 0% 40%;
+  }
+}
